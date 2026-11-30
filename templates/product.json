@@ -12,12 +12,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "verdel_wholesale_tiers_wholesale_tiers_nhBYda": {
-          "type": "shopify://apps/verdel-wholesale-tiers/blocks/wholesale-tiers/01a22cb8-833f-785b-8a2b-dbe04dcd001a",
-          "settings": {
-            "heading": "Wholesale pricing"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {}
@@ -33,6 +27,12 @@
         "price": {
           "type": "price",
           "settings": {}
+        },
+        "verdel_wholesale_tiers_wholesale_tiers_nhBYda": {
+          "type": "shopify://apps/verdel-wholesale-tiers/blocks/wholesale-tiers/01a22cb8-833f-785b-8a2b-dbe04dcd001a",
+          "settings": {
+            "heading": "Wholesale pricing"
+          }
         },
         "facts": {
           "type": "facts",
@@ -93,11 +93,11 @@
         }
       },
       "block_order": [
-        "verdel_wholesale_tiers_wholesale_tiers_nhBYda",
         "title",
         "rating",
         "description",
         "price",
+        "verdel_wholesale_tiers_wholesale_tiers_nhBYda",
         "facts",
         "variant_picker",
         "subscribe",
