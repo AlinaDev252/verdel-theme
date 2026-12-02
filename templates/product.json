@@ -28,8 +28,8 @@
           "type": "price",
           "settings": {}
         },
-        "verdel_wholesale_tiers_wholesale_tiers_nhBYda": {
-          "type": "shopify://apps/verdel-wholesale-tiers/blocks/wholesale-tiers/01a22cb8-833f-785b-8a2b-dbe04dcd001a",
+        "verdel_wholesale_tiers_wholesale_tiers_bpcEyN": {
+          "type": "shopify://apps/verdel-wholesale-tiers/blocks/wholesale-tiers/01a23712-90bb-77af-af6a-4e12655707d0",
           "settings": {
             "heading": "Wholesale pricing"
           }
@@ -97,7 +97,7 @@
         "rating",
         "description",
         "price",
-        "verdel_wholesale_tiers_wholesale_tiers_nhBYda",
+        "verdel_wholesale_tiers_wholesale_tiers_bpcEyN",
         "facts",
         "variant_picker",
         "subscribe",
