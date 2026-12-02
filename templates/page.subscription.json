@@ -44,7 +44,8 @@
         "text": "Get a refill every 30 days. Subscription-only orders ship free in the US. Pause or cancel from your account whenever you want.",
         "button_label": "Choose a formula",
         "button_link": "#verdel-sub-formulas",
-        "product": "no-05-greens"
+        "product": "no-05-greens",
+        "saving_label": "saved over 12 deliveries"
       }
     },
     "formulas": {
@@ -156,7 +157,8 @@
       "settings": {
         "image": "shopify://shop_images/verdel-morning-coffee.jpg",
         "heading": "Frequently asked questions",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "picker_label": "Help me choose"
       }
     }
   },

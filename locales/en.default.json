@@ -274,7 +274,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -528,5 +527,115 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "verdel": {
+    "bag": {
+      "add": "Add",
+      "add_label": "Add {{ title }} to bag",
+      "picks_heading": "Goes well with this",
+      "previous": "Previous suggestion",
+      "next": "Next suggestion",
+      "subscribed": "Subscribed. {{ plan }}.",
+      "switch_one_time": "Switch to one-time",
+      "subscribe_save": "Subscribe and save {{ percent }}%",
+      "subscribe": "Subscribe",
+      "why_subscribe": "Why subscribe?",
+      "percent_off": "{{ percent }}% off every delivery",
+      "free_shipping": "Free US shipping on subscription-only orders",
+      "change_any_time": "Change, pause or cancel any time"
+    },
+    "product": {
+      "per_serving": "{{ price }} a serving",
+      "plant_based": "Plant-based",
+      "ingredients": {
+        "one": "{{ count }} ingredient, every amount listed",
+        "other": "{{ count }} ingredients, every amount listed"
+      },
+      "dose": "Dose",
+      "when": "When",
+      "servings": "Servings per container",
+      "shop_name": "Shop {{ name }}",
+      "choose_option": "Choose an option for {{ title }}",
+      "one_time": "One-time purchase",
+      "delivered_once": "Delivered once",
+      "percent_off": "{{ percent }}% off",
+      "rating": {
+        "one": "{{ rating }} out of {{ max }}, {{ count }} review",
+        "other": "{{ rating }} out of {{ max }}, {{ count }} reviews"
+      },
+      "overlap": "{{ first }} and {{ second }} both contain {{ ingredient }}. Check the total amount on both labels.",
+      "overlap_multi": "Your multivitamin may already contain {{ ingredient }}. Check both labels."
+    },
+    "nav": {
+      "view_all": "View all {{ count }}",
+      "view_all_label": "View all {{ count }} in {{ title }}",
+      "from": "from",
+      "out_of": "out of {{ max }},",
+      "reviews": "reviews"
+    },
+    "quiz": {
+      "back": "Back",
+      "step": "Step [step] of 3",
+      "goal_question": "What do you want to work on?",
+      "pick_two": "Pick up to two.",
+      "next": "Next",
+      "diet_question": "How do you eat?",
+      "diet_plant": "Fully plant-based",
+      "diet_mostly": "Mostly plant-based",
+      "diet_neither": "Neither",
+      "multi_question": "Already take a multivitamin?",
+      "yes": "Yes",
+      "no": "No",
+      "see_mine": "See my formulas",
+      "see_all": "See all formulas",
+      "result_heading": "Your formulas",
+      "reason_goal": "For [goal]",
+      "reason_base": "Base for a fully plant-based diet",
+      "sold_out": "Everything for these goals is sold out right now.",
+      "see_range": "See the full range",
+      "start_over": "Start over",
+      "one_time_price": "One-time price",
+      "bundle_saving": "Bundle saving (−10%)",
+      "bundle_price": "Bundle price",
+      "add_all": "Add all to bag",
+      "add_one": "Add to bag"
+    },
+    "reviews": {
+      "summary": {
+        "one": "out of {{ max }}, from {{ count }} review",
+        "other": "out of {{ max }}, from {{ count }} reviews"
+      },
+      "stars": "{{ stars }} out of 5"
+    },
+    "subscription": {
+      "subscribe": "Subscribe",
+      "subscribe_to": "Subscribe to {{ title }}",
+      "one_time": "One-time",
+      "subscribed": "Subscribed"
+    },
+    "footer": {
+      "on_list": "You're on the list.",
+      "subscription": "Subscription",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "terms": "Terms of use",
+      "shipping": "Shipping policy",
+      "refund": "Refund policy",
+      "privacy": "Privacy policy"
+    },
+    "cart": {
+      "title": "Your bag",
+      "count": {
+        "one": "({{ count }} item)",
+        "other": "({{ count }} items)"
+      },
+      "checkout": "Secure checkout",
+      "free_shipping": "Free shipping on this order.",
+      "shipping_gap": "{{ amount }} away from free shipping.",
+      "returns": "60-day returns."
+    }
+  },
+  "date_formats": {
+    "month_year": "%B %Y"
   }
 }

@@ -32,7 +32,10 @@
         "subscribe": {
           "type": "subscribe",
           "settings": {
-            "heading": "Purchase options"
+            "heading": "Purchase options",
+            "benefit_1": "Free US shipping on subscription-only orders",
+            "benefit_2": "Save 15% on every delivery",
+            "benefit_3": "Change, pause or cancel any time"
           }
         },
         "how_to_take": {

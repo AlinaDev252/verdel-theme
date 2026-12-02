@@ -6,7 +6,14 @@
         "heading": "Read the label. We did.",
         "text": "Plant-based formulas with every ingredient and every amount printed where you can see it.",
         "link_label": "Shop by goal",
-        "link_url": "#verdel-goals"
+        "link_url": "#verdel-goals",
+        "picker_label": "Read the label for",
+        "assurance_1": "Free shipping",
+        "assurance_1_note": "On US orders over $50",
+        "assurance_2": "60-day returns",
+        "assurance_2_note": "Even if the bottle is empty",
+        "assurance_3": "Lab tested",
+        "assurance_3_note": "Every batch, by an outside lab"
       },
       "blocks": {
         "sleep": {
@@ -359,7 +366,8 @@
         "heading": "Frequently asked questions",
         "link_label": "Ask us anything else",
         "link_url": "/pages/contact",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "picker_label": "Help me choose"
       }
     }
   },

@@ -9,9 +9,9 @@
 {%- unless customer.b2b? -%}
   {%- if item.selling_plan_allocation -%}
     <div class="verdel-bag-sub__active">
-      <p>Subscribed. {{ item.selling_plan_allocation.selling_plan.name | escape }}.</p>
+      <p>{{ 'verdel.bag.subscribed' | t: plan: item.selling_plan_allocation.selling_plan.name }}</p>
       <button type="button" class="verdel-bag-sub__switch" data-verdel-plan="" data-line="{{ line }}" data-quantity="{{ item.quantity }}">
-        Switch to one-time
+        {{ 'verdel.bag.switch_one_time' | t }}
       </button>
     </div>
   {%- elsif allocation -%}
@@ -29,20 +29,20 @@
       data-line="{{ line }}"
       data-quantity="{{ item.quantity }}"
     >
-      <span>{% if percent_off > 0 %}Subscribe and save {{ percent_off }}%{% else %}Subscribe{% endif %}</span>
+      <span>{% if percent_off > 0 %}{{ 'verdel.bag.subscribe_save' | t: percent: percent_off }}{% else %}{{ 'verdel.bag.subscribe' | t }}{% endif %}</span>
       {{- 'icon-arrow.svg' | inline_asset_content -}}
     </button>
     <details class="verdel-bag-sub__why">
       <summary>
-        <span>Why subscribe?</span>
+        <span>{{ 'verdel.bag.why_subscribe' | t }}</span>
         {{- 'icon-caret.svg' | inline_asset_content -}}
       </summary>
       <ul role="list">
         {%- if percent_off > 0 -%}
-          <li>{{ percent_off }}% off every delivery</li>
+          <li>{{ 'verdel.bag.percent_off' | t: percent: percent_off }}</li>
         {%- endif -%}
-        <li>Free US shipping on subscription-only orders</li>
-        <li>Change, pause or cancel any time</li>
+        <li>{{ 'verdel.bag.free_shipping' | t }}</li>
+        <li>{{ 'verdel.bag.change_any_time' | t }}</li>
       </ul>
     </details>
   {%- endif -%}

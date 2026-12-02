@@ -65,8 +65,8 @@
       {%- endif -%}
       <div class="drawer__header">
         <h2 class="drawer__heading">
-          Your bag
-          <span class="verdel-bag__count">({{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }})</span>
+          {{ 'verdel.cart.title' | t }}
+          <span class="verdel-bag__count">{{ 'verdel.cart.count' | t: count: cart.item_count }}</span>
         </h2>
         <button
           class="drawer__close"
@@ -599,7 +599,7 @@
             {% endif %}
           >
             {{- 'icon-lock.svg' | inline_asset_content -}}
-            <span>Secure checkout</span>
+            <span>{{ 'verdel.cart.checkout' | t }}</span>
           </button>
           {%- liquid
             assign free_shipping_gap = 5000 | minus: cart.total_price
@@ -611,14 +611,15 @@
             endfor
           -%}
           <p class="verdel-bag__trust">
-            {%- if localization.country.iso_code == 'US' -%}
+            {%- if localization.country.iso_code == 'US' or localization.country.iso_code == 'ES' -%}
               {%- if free_shipping_gap <= 0 or all_subscriptions and cart != empty -%}
-                Free shipping on this order.
+                {{ 'verdel.cart.free_shipping' | t }}
               {%- else -%}
-                {{ free_shipping_gap | money }} away from free shipping.
+                {%- assign gap = free_shipping_gap | money -%}
+                {{ 'verdel.cart.shipping_gap' | t: amount: gap }}
               {%- endif %}
             {% endif -%}
-            60-day returns.
+            {{ 'verdel.cart.returns' | t }}
           </p>
         </div>
       </div>

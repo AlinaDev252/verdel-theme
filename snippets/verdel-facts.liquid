@@ -12,7 +12,7 @@
   assign ingredients = product.metafields.verdel.ingredients.value
   assign per_serving = blank
   if servings > 0
-    assign per_serving = variant.price | times: 1.0 | divided_by: servings | round
+    assign per_serving = variant.price | times: 1.0 | divided_by: servings | round | money
   endif
 -%}
 
@@ -20,15 +20,14 @@
   <ul class="verdel-facts" role="list">
     {%- if per_serving != blank -%}
       {%- unless customer.b2b? -%}
-        <li>{{ per_serving | money }} a serving</li>
+        <li>{{ 'verdel.product.per_serving' | t: price: per_serving }}</li>
       {%- endunless -%}
     {%- endif -%}
-    <li>Plant-based</li>
+    <li>{{ 'verdel.product.plant_based' | t }}</li>
     {%- if ingredients != blank -%}
       <li>
         <a href="#verdel-ingredients">
-          {{- ingredients.count }}
-          {{ ingredients.count | pluralize: 'ingredient', 'ingredients' }}, every amount listed
+          {{- 'verdel.product.ingredients' | t: count: ingredients.count -}}
         </a>
       </li>
     {%- endif -%}

@@ -73,7 +73,11 @@
       ],
       "settings": {
         "image": "shopify://shop_images/verdel-quiz.jpg",
-        "base": "no-12-daily-multi"
+        "base": "no-12-daily-multi",
+        "heading": "Find your formulas",
+        "text": "Three questions, about a minute. You get two or three formulas that fit how you live.",
+        "start_label": "Start",
+        "note": "We can't give medical advice. If you're pregnant, nursing, take medication or have a health condition, ask your doctor first."
       }
     }
   },

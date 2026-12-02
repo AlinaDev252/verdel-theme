@@ -30,7 +30,7 @@
             {%- if pair.has_only_default_variant -%}
               <input type="hidden" name="id" value="{{ variant.id }}" disabled>
             {%- else -%}
-              <label class="visually-hidden" for="{{ pair_form_id }}-variant">Choose an option for {{ pair.title | escape }}</label>
+              <label class="visually-hidden" for="{{ pair_form_id }}-variant">{{ 'verdel.product.choose_option' | t: title: pair.title }}</label>
               <div class="select">
                 <select id="{{ pair_form_id }}-variant" class="select__select" name="id" disabled>
                   {%- for option in pair.variants -%}
@@ -40,7 +40,7 @@
                       {% if option.id == variant.id %}selected{% endif %}
                       {% unless option.available %}disabled{% endunless %}
                     >
-                      {{- option.title | escape }}{% unless option.available %} (sold out){% endunless -%}
+                      {{- option.title | escape }}{% unless option.available %} ({{ 'products.product.sold_out' | t }}){% endunless -%}
                     </option>
                   {%- endfor -%}
                 </select>
@@ -48,7 +48,7 @@
               </div>
             {%- endif -%}
             <button type="submit" name="add" class="button button--secondary">
-              <span>Add · <span data-pair-price>{{ variant.price | money }}</span></span>
+              <span>{{ 'verdel.bag.add' | t }} · <span data-pair-price>{{ variant.price | money }}</span></span>
               {%- render 'loading-spinner' -%}
             </button>
             <div class="product-form__error-message-wrapper" role="alert" hidden>

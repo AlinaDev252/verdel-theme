@@ -15,6 +15,8 @@ if (!customElements.get('verdel-quiz')) {
         const data = JSON.parse(document.querySelector('[data-verdel-quiz-goals]').textContent);
         this.goals = data.goals;
         this.base = data.base;
+        this.strings = data.strings;
+        this.formulasUrl = data.formulasUrl;
         this.handles = this.goals.map((goal) => goal.handle);
         this.pages = new Map();
 
@@ -161,9 +163,9 @@ if (!customElements.get('verdel-quiz')) {
         this.steps.forEach((pane, index) => {
           pane.hidden = index + 1 !== step;
         });
-        this.heading.textContent = step === 4 ? 'Your formulas' : this.steps[step - 1].querySelector('legend').textContent;
+        this.heading.textContent = step === 4 ? this.strings.result : this.steps[step - 1].querySelector('legend').textContent;
         this.count.hidden = step === 4;
-        this.count.textContent = `Step ${step} of 3`;
+        this.count.textContent = this.strings.step.replace('[step]', step);
         this.focus(this.heading);
       }
 
@@ -185,7 +187,13 @@ if (!customElements.get('verdel-quiz')) {
       }
 
       async showResult(state) {
-        const picks = VerdelQuiz.pickStack({ ...state, goals: this.goals, chosen: state.goals, base: this.base });
+        const picks = VerdelQuiz.pickStack({
+          ...state,
+          goals: this.goals,
+          chosen: state.goals,
+          base: this.base,
+          reasons: { goal: this.strings.reasonGoal, base: this.strings.reasonBase },
+        });
         const terms = `${picks.map((pick) => pick.handle).join(',')}/${state.multi}/${this.base.handle}`;
         const url = `${this.root}search?type=product&q=${encodeURIComponent(terms)}&section_id=verdel-quiz-result`;
         const next = this.steps[2].querySelector('[data-verdel-quiz-next]');
@@ -207,8 +215,8 @@ if (!customElements.get('verdel-quiz')) {
         } catch {
           if (this.request !== url) return;
           const link = document.createElement('a');
-          link.href = `${this.root}collections/all-formulas`;
-          link.textContent = 'See all formulas';
+          link.href = this.formulasUrl;
+          link.textContent = this.strings.seeAll;
           this.error.replaceChildren(`${window.cartStrings.error} `, link);
         } finally {
           next.removeAttribute('aria-busy');

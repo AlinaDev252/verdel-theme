@@ -10,8 +10,6 @@
         continue
       endif
       assign b = all_products[handle_b]
-      assign title_a = a.title | escape
-      assign title_b = b.title | escape
       for ingredient in a.metafields.verdel.ingredients.value
         assign needle = ',' | append: ingredient.system.handle | append: ','
         if seen contains needle
@@ -20,13 +18,14 @@
         for other in b.metafields.verdel.ingredients.value
           if other.system.handle == ingredient.system.handle
             assign seen = seen | append: ingredient.system.handle | append: ','
-            assign name = ingredient.name.value | escape
+            assign name = ingredient.name.value
             assign second = name | slice: 1
             if second != '-'
               assign rest = name | slice: 1, 200
               assign name = name | slice: 0 | downcase | append: rest
             endif
-            echo '<p class="verdel-overlap">' | append: title_a | append: ' and ' | append: title_b | append: ' both contain ' | append: name | append: '. Check the total amount on both labels.</p>'
+            assign text = 'verdel.product.overlap' | t: first: a.title, second: b.title, ingredient: name
+            echo '<p class="verdel-overlap">' | append: text | append: '</p>'
           endif
         endfor
       endfor
@@ -49,13 +48,14 @@
         for other in base_ingredients
           if other.system.handle == ingredient.system.handle
             assign seen_multi = seen_multi | append: ingredient.system.handle | append: ','
-            assign name = ingredient.name.value | escape
+            assign name = ingredient.name.value
             assign second = name | slice: 1
             if second != '-'
               assign rest = name | slice: 1, 200
               assign name = name | slice: 0 | downcase | append: rest
             endif
-            echo '<p class="verdel-overlap">Your multivitamin may already contain ' | append: name | append: '. Check both labels.</p>'
+            assign text = 'verdel.product.overlap_multi' | t: ingredient: name
+            echo '<p class="verdel-overlap">' | append: text | append: '</p>'
           endif
         endfor
       endfor

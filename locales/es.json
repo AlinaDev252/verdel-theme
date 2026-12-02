@@ -539,5 +539,115 @@
       "expanded": "Formulario del destinatario de la tarjeta de regalo expandido",
       "collapsed": "Formulario del destinatario de tarjeta de regalo contraído"
     }
+  },
+  "verdel": {
+    "bag": {
+      "add": "Añadir",
+      "add_label": "Añadir {{ title }} al carrito",
+      "picks_heading": "Combina con lo que llevas",
+      "previous": "Sugerencia anterior",
+      "next": "Sugerencia siguiente",
+      "subscribed": "Con suscripción. {{ plan }}.",
+      "switch_one_time": "Pasar a compra única",
+      "subscribe_save": "Suscríbete y ahorra un {{ percent }} %",
+      "subscribe": "Suscríbete",
+      "why_subscribe": "¿Por qué suscribirte?",
+      "percent_off": "{{ percent }} % menos en cada envío",
+      "free_shipping": "Envío gratis a España en pedidos solo de suscripción",
+      "change_any_time": "Cambia, pausa o cancela cuando quieras"
+    },
+    "product": {
+      "per_serving": "{{ price }} por toma",
+      "plant_based": "De origen vegetal",
+      "ingredients": {
+        "one": "{{ count }} ingrediente, con su cantidad",
+        "other": "{{ count }} ingredientes, todas las cantidades a la vista"
+      },
+      "dose": "Dosis",
+      "when": "Cuándo",
+      "servings": "Tomas por envase",
+      "shop_name": "Comprar {{ name }}",
+      "choose_option": "Elige una opción de {{ title }}",
+      "one_time": "Compra única",
+      "delivered_once": "Un solo envío",
+      "percent_off": "{{ percent }} % menos",
+      "rating": {
+        "one": "{{ rating }} de {{ max }}, {{ count }} reseña",
+        "other": "{{ rating }} de {{ max }}, {{ count }} reseñas"
+      },
+      "overlap": "{{ first }} y {{ second }} llevan {{ ingredient }}. Suma la cantidad de las dos etiquetas.",
+      "overlap_multi": "Puede que tu multivitamínico ya lleve {{ ingredient }}. Revisa las dos etiquetas."
+    },
+    "nav": {
+      "view_all": "Ver los {{ count }}",
+      "view_all_label": "Ver los {{ count }} de {{ title }}",
+      "from": "desde",
+      "out_of": "de {{ max }},",
+      "reviews": "reseñas"
+    },
+    "quiz": {
+      "back": "Atrás",
+      "step": "Paso [step] de 3",
+      "goal_question": "¿En qué quieres centrarte?",
+      "pick_two": "Elige hasta dos.",
+      "next": "Siguiente",
+      "diet_question": "¿Cómo es tu alimentación?",
+      "diet_plant": "100 % vegetal",
+      "diet_mostly": "Casi siempre vegetal",
+      "diet_neither": "Como de todo",
+      "multi_question": "¿Ya tomas un multivitamínico?",
+      "yes": "Sí",
+      "no": "No",
+      "see_mine": "Ver mis fórmulas",
+      "see_all": "Ver todas las fórmulas",
+      "result_heading": "Tus fórmulas",
+      "reason_goal": "Tu objetivo: [goal]",
+      "reason_base": "La base si comes 100 % vegetal",
+      "sold_out": "Ahora mismo no queda nada para estos objetivos.",
+      "see_range": "Ver toda la gama",
+      "start_over": "Empezar de nuevo",
+      "one_time_price": "Precio en compra única",
+      "bundle_saving": "Ahorro del pack (−10 %)",
+      "bundle_price": "Precio del pack",
+      "add_all": "Añadir todo al carrito",
+      "add_one": "Añadir al carrito"
+    },
+    "reviews": {
+      "summary": {
+        "one": "de {{ max }}, según {{ count }} reseña",
+        "other": "de {{ max }}, según {{ count }} reseñas"
+      },
+      "stars": "{{ stars }} de 5"
+    },
+    "subscription": {
+      "subscribe": "Suscríbete",
+      "subscribe_to": "Suscribirte a {{ title }}",
+      "one_time": "Compra única",
+      "subscribed": "Con suscripción"
+    },
+    "footer": {
+      "on_list": "Ya estás en la lista.",
+      "subscription": "Suscripción",
+      "faq": "Preguntas frecuentes",
+      "contact": "Contacto",
+      "terms": "Condiciones de uso",
+      "shipping": "Política de envíos",
+      "refund": "Política de devoluciones",
+      "privacy": "Política de privacidad"
+    },
+    "cart": {
+      "title": "Tu carrito",
+      "count": {
+        "one": "({{ count }} producto)",
+        "other": "({{ count }} productos)"
+      },
+      "checkout": "Pago seguro",
+      "free_shipping": "Este pedido tiene envío gratis.",
+      "shipping_gap": "Te faltan {{ amount }} para el envío gratis.",
+      "returns": "Devoluciones en 60 días."
+    }
+  },
+  "date_formats": {
+    "month_year": "%B de %Y"
   }
 }

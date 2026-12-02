@@ -22,8 +22,8 @@
             <label class="verdel-subscribe__option">
               <input type="radio" name="selling_plan" value="" form="{{ product_form_id }}"{% unless product.selected_selling_plan %} checked{% endunless %}>
               <span class="verdel-subscribe__main">
-                <span class="verdel-subscribe__name">One-time purchase</span>
-                <span class="verdel-subscribe__note">Delivered once</span>
+                <span class="verdel-subscribe__name">{{ 'verdel.product.one_time' | t }}</span>
+                <span class="verdel-subscribe__note">{{ 'verdel.product.delivered_once' | t }}</span>
               </span>
               <span class="verdel-subscribe__prices">
                 <span class="verdel-subscribe__price">{{ variant.price | money }}</span>
@@ -49,7 +49,7 @@
                 <span class="verdel-subscribe__name">
                   {{- group.name | escape -}}
                   {%- if adjustment.value_type == 'percentage' and adjustment.value > 0 -%}
-                    <span class="verdel-subscribe__saving">{{ adjustment.value }}% off</span>
+                    <span class="verdel-subscribe__saving">{{ 'verdel.product.percent_off' | t: percent: adjustment.value }}</span>
                   {%- endif -%}
                 </span>
                 <span class="verdel-subscribe__note">{{ plan.name | escape }}</span>
@@ -58,7 +58,7 @@
                 <span class="verdel-subscribe__price">{{ allocation.price | money }}</span>
                 {%- if allocation.compare_at_price > allocation.price -%}
                   <s class="verdel-subscribe__compare">
-                    <span class="visually-hidden">Regular price</span>
+                    <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
                     {{ allocation.compare_at_price | money }}
                   </s>
                 {%- endif -%}

@@ -21,6 +21,7 @@
 
   {%- liquid
     assign count = product.metafields.reviews.rating_count.value
+    assign rating_max = rating.scale_max | round
     assign rating_decimal = 0
     assign decimal = rating.rating | modulo: 1
     if decimal >= 0.3 and decimal <= 0.7
@@ -40,7 +41,7 @@
             class="rating-star"
             style="--rating: {{ rating.rating | floor }}; --rating-max: {{ rating.scale_max }}; --rating-decimal: {{ rating_decimal }};"
           ></span>
-          <span>out of {{ rating.scale_max | round }}, from {{ count }} {{ count | pluralize: 'review', 'reviews' }}</span>
+          <span>{{ 'verdel.reviews.summary' | t: max: rating_max, count: count }}</span>
         </p>
       </div>
 
@@ -50,13 +51,13 @@
             <span
               class="rating-star"
               role="img"
-              aria-label="{{ review.stars.value }} out of 5"
+              aria-label="{{ 'verdel.reviews.stars' | t: stars: review.stars.value }}"
               style="--rating: {{ review.stars.value }}; --rating-max: 5; --rating-decimal: 0;"
             ></span>
             <h3 class="verdel-reviews__title">{{ review.title.value | escape }}</h3>
             <p class="verdel-reviews__body">{{ review.body.value | escape }}</p>
             <p class="verdel-reviews__meta">
-              {{ review.author.value | escape }}, {{ review.date.value | date: '%B %Y' }}
+              {{ review.author.value | escape }}, {{ review.date.value | date: format: 'month_year' }}
             </p>
           </li>
         {%- endfor -%}

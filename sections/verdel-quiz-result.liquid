@@ -43,11 +43,11 @@
 <div class="verdel-quiz-result" data-verdel-quiz-result>
   {%- if count == 0 -%}
     <p class="verdel-quiz-result__empty">
-      Everything for these goals is sold out right now.
-      <a href="{{ routes.collections_url }}/all-formulas">See the full range</a>
+      {{ 'verdel.quiz.sold_out' | t }}
+      <a href="{{ collections['all-formulas'].url | default: routes.all_products_collection_url }}">{{ 'verdel.quiz.see_range' | t }}</a>
     </p>
     <div class="verdel-quiz-result__actions">
-      <button type="button" class="button button--secondary" data-verdel-quiz-restart>Start over</button>
+      <button type="button" class="button button--secondary" data-verdel-quiz-restart>{{ 'verdel.quiz.start_over' | t }}</button>
     </div>
   {%- else -%}
     <ul class="verdel-quiz-result__list" role="list">
@@ -81,16 +81,16 @@
     {%- if count > 1 -%}
       <dl class="verdel-quiz-result__summary">
         <div>
-          <dt>One-time price</dt>
+          <dt>{{ 'verdel.quiz.one_time_price' | t }}</dt>
           <dd>{{ total | money }}</dd>
         </div>
         {%- if stack -%}
           <div>
-            <dt>Bundle saving (−10%)</dt>
+            <dt>{{ 'verdel.quiz.bundle_saving' | t }}</dt>
             <dd>−{{ saved | money }}</dd>
           </div>
           <div class="verdel-quiz-result__total">
-            <dt>Bundle price</dt>
+            <dt>{{ 'verdel.quiz.bundle_price' | t }}</dt>
             <dd>{{ total | minus: saved | money }}</dd>
           </div>
         {%- endif -%}
@@ -99,9 +99,9 @@
 
     <div class="verdel-quiz-result__actions">
       <button type="button" class="button" data-verdel-add-stack="{{ ids }}">
-        {%- if count > 1 -%}Add all to bag{%- else -%}Add to bag{%- endif -%}
+        {%- if count > 1 -%}{{ 'verdel.quiz.add_all' | t }}{%- else -%}{{ 'verdel.quiz.add_one' | t }}{%- endif -%}
       </button>
-      <button type="button" class="button button--secondary" data-verdel-quiz-restart>Start over</button>
+      <button type="button" class="button button--secondary" data-verdel-quiz-restart>{{ 'verdel.quiz.start_over' | t }}</button>
     </div>
   {%- endif -%}
 </div>

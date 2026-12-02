@@ -28,8 +28,8 @@
       <div class="verdel-sub-math color-{{ section.settings.card_color_scheme }} gradient">
         <p class="verdel-sub-math__title">{{ product.title | escape }}</p>
         <ul class="verdel-rule-list">
-          <li><span>One-time</span><span class="verdel-rule-list__amount">{{ variant.price | money }}</span></li>
-          <li><span>Subscribed</span><span class="verdel-rule-list__amount">{{ allocation.price | money }}</span></li>
+          <li><span>{{ 'verdel.subscription.one_time' | t }}</span><span class="verdel-rule-list__amount">{{ variant.price | money }}</span></li>
+          <li><span>{{ 'verdel.subscription.subscribed' | t }}</span><span class="verdel-rule-list__amount">{{ allocation.price | money }}</span></li>
         </ul>
         <p class="verdel-sub-math__total">{{ yearly_saving | money }}</p>
         <p class="verdel-sub-math__note">{{ section.settings.saving_label | escape }}</p>

@@ -25,7 +25,15 @@
           "training",
           "skin"
         ],
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-4",
+        "demo_note": "Demo store. Products, prices, reviews and testing claims are fictional.",
+        "signup_heading": "What goes into a formula, and why.",
+        "signup_text": "One email a month. Unsubscribe any time.",
+        "signup_field_label": "Email",
+        "signup_button": "Sign up",
+        "all_label": "Shop all",
+        "goals_label": "Shop",
+        "quick_links_label": "Quick links"
       }
     }
   },

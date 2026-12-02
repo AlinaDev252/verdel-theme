@@ -14,7 +14,7 @@
 
   const toHash = ({ goals, diet, multi }) => `#quiz=${[goals.join(','), diet, multi].filter(Boolean).join('/')}`;
 
-  const pickStack = ({ goals, chosen, diet, multi, base }) => {
+  const pickStack = ({ goals, chosen, diet, multi, base, reasons }) => {
     const picks = [];
     const taken = (handle) => picks.some((pick) => pick.handle === handle);
     const allowed = (product) =>
@@ -28,11 +28,11 @@
         ...goal.products.filter((product) => product.handle !== goal.lead),
       ];
       const product = ordered.find(allowed);
-      if (product) picks.push({ handle: product.handle, reason: `For ${goal.title.toLowerCase()}` });
+      if (product) picks.push({ handle: product.handle, reason: reasons.goal.replace('[goal]', goal.title.toLowerCase()) });
     });
 
     if (diet === 'plant' && multi === 'no' && base && allowed(base)) {
-      picks.push({ handle: base.handle, reason: 'Base for a fully plant-based diet' });
+      picks.push({ handle: base.handle, reason: reasons.base });
     }
 
     return picks.slice(0, 3);

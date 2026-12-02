@@ -22,10 +22,10 @@
         type="button"
         class="verdel-bag-pick__add"
         data-verdel-add="{{ variant.id }}"
-        aria-label="Add {{ product.title | escape }} to bag"
+        aria-label="{{ 'verdel.bag.add_label' | t: title: product.title }}"
       >
         {{- 'icon-plus.svg' | inline_asset_content -}}
-        <span>Add</span>
+        <span>{{ 'verdel.bag.add' | t }}</span>
       </button>
     </div>
   </div>

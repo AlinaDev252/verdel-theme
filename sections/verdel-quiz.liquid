@@ -3,8 +3,17 @@
 <script src="{{ 'verdel-quiz.js' | asset_url }}" defer="defer"></script>
 
 {%- assign base = section.settings.base -%}
+{%- assign formulas_url = collections['all-formulas'].url | default: routes.all_products_collection_url -%}
 <script type="application/json" data-verdel-quiz-goals>
   {
+    "formulasUrl": {{ formulas_url | json }},
+    "strings": {
+      "step": {{ 'verdel.quiz.step' | t | json }},
+      "result": {{ 'verdel.quiz.result_heading' | t | json }},
+      "seeAll": {{ 'verdel.quiz.see_all' | t | json }},
+      "reasonGoal": {{ 'verdel.quiz.reason_goal' | t | json }},
+      "reasonBase": {{ 'verdel.quiz.reason_base' | t | json }}
+    },
     "base": { "handle": {{ base.handle | default: '' | json }}, "available": {{ base.available | default: false | json }} },
     "goals": [
       {%- assign first = true -%}
@@ -62,23 +71,23 @@
         <p>{{ section.settings.text | escape }}</p>
         <a class="button" href="#quiz=" data-verdel-quiz-start>{{ section.settings.start_label | escape }}</a>
         <noscript>
-          <p><a href="{{ routes.collections_url }}/all-formulas">See all formulas</a></p>
+          <p><a href="{{ formulas_url }}">{{ 'verdel.quiz.see_all' | t }}</a></p>
         </noscript>
       </div>
 
       <div class="verdel-quiz__flow" data-verdel-quiz-flow hidden>
         <div class="verdel-quiz__bar">
-          <button type="button" class="verdel-quiz__back" data-verdel-quiz-back aria-label="Back">
+          <button type="button" class="verdel-quiz__back" data-verdel-quiz-back aria-label="{{ 'verdel.quiz.back' | t }}">
             {{- 'icon-arrow.svg' | inline_asset_content -}}
           </button>
-          <p class="verdel-quiz__count" data-verdel-quiz-count>Step 1 of 3</p>
+          <p class="verdel-quiz__count" data-verdel-quiz-count>{{ 'verdel.quiz.step' | t | replace: '[step]', '1' }}</p>
         </div>
-        <h1 class="h2 verdel-quiz__heading" id="VerdelQuizHeading" tabindex="-1">What do you want to work on?</h1>
+        <h1 class="h2 verdel-quiz__heading" id="VerdelQuizHeading" tabindex="-1">{{ 'verdel.quiz.goal_question' | t }}</h1>
 
         <form data-verdel-quiz-form novalidate>
           <fieldset class="verdel-quiz__step" data-verdel-quiz-step="1">
-            <legend class="visually-hidden">What do you want to work on?</legend>
-            <p class="verdel-quiz__hint">Pick up to two.</p>
+            <legend class="visually-hidden">{{ 'verdel.quiz.goal_question' | t }}</legend>
+            <p class="verdel-quiz__hint">{{ 'verdel.quiz.pick_two' | t }}</p>
             <div class="verdel-quiz__options">
               {%- for block in section.blocks -%}
                 {%- assign goal = block.settings.collection -%}
@@ -90,41 +99,41 @@
                 {%- endif -%}
               {%- endfor -%}
             </div>
-            <button type="button" class="button verdel-quiz__next" data-verdel-quiz-next disabled>Next</button>
+            <button type="button" class="button verdel-quiz__next" data-verdel-quiz-next disabled>{{ 'verdel.quiz.next' | t }}</button>
           </fieldset>
 
           <fieldset class="verdel-quiz__step" data-verdel-quiz-step="2" hidden>
-            <legend class="visually-hidden">How do you eat?</legend>
+            <legend class="visually-hidden">{{ 'verdel.quiz.diet_question' | t }}</legend>
             <div class="verdel-quiz__options">
               <label class="verdel-quiz__option">
                 <input type="radio" name="diet" value="plant">
-                <span>Fully plant-based</span>
+                <span>{{ 'verdel.quiz.diet_plant' | t }}</span>
               </label>
               <label class="verdel-quiz__option">
                 <input type="radio" name="diet" value="mostly">
-                <span>Mostly plant-based</span>
+                <span>{{ 'verdel.quiz.diet_mostly' | t }}</span>
               </label>
               <label class="verdel-quiz__option">
                 <input type="radio" name="diet" value="neither">
-                <span>Neither</span>
+                <span>{{ 'verdel.quiz.diet_neither' | t }}</span>
               </label>
             </div>
-            <button type="button" class="button verdel-quiz__next" data-verdel-quiz-next disabled>Next</button>
+            <button type="button" class="button verdel-quiz__next" data-verdel-quiz-next disabled>{{ 'verdel.quiz.next' | t }}</button>
           </fieldset>
 
           <fieldset class="verdel-quiz__step" data-verdel-quiz-step="3" hidden>
-            <legend class="visually-hidden">Already take a multivitamin?</legend>
+            <legend class="visually-hidden">{{ 'verdel.quiz.multi_question' | t }}</legend>
             <div class="verdel-quiz__options">
               <label class="verdel-quiz__option">
                 <input type="radio" name="multi" value="yes">
-                <span>Yes</span>
+                <span>{{ 'verdel.quiz.yes' | t }}</span>
               </label>
               <label class="verdel-quiz__option">
                 <input type="radio" name="multi" value="no">
-                <span>No</span>
+                <span>{{ 'verdel.quiz.no' | t }}</span>
               </label>
             </div>
-            <button type="button" class="button verdel-quiz__next" data-verdel-quiz-next disabled>See my formulas</button>
+            <button type="button" class="button verdel-quiz__next" data-verdel-quiz-next disabled>{{ 'verdel.quiz.see_mine' | t }}</button>
           </fieldset>
 
           <div data-verdel-quiz-step="4" data-verdel-quiz-result-slot hidden></div>

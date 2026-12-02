@@ -51,13 +51,14 @@
                       >
                         <div class="verdel-shop__heading">
                           <p class="h3">{{ group.title | escape }}</p>
-                          <a href="{{ group.url }}" aria-label="View all {{ group.products_count }} in {{ group.title | escape }}">
-                            View all {{ group.products_count }}
+                          <a href="{{ group.url }}" aria-label="{{ 'verdel.nav.view_all_label' | t: count: group.products_count, title: group.title }}">
+                            {{ 'verdel.nav.view_all' | t: count: group.products_count }}
                           </a>
                         </div>
                         <ul class="verdel-shop__products" role="list">
                           {%- for item in group.products limit: 4 -%}
                             {%- assign rating = item.metafields.reviews.rating.value -%}
+                            {%- assign rating_max = rating.scale_max | round -%}
                             <li>
                               <a class="verdel-shop__card" href="{{ item.url }}">
                                 <span class="verdel-shop__media">
@@ -73,15 +74,15 @@
                                 </span>
                                 <span class="verdel-shop__title">{{ item.title | escape }}</span>
                                 <span class="verdel-shop__meta">
-                                  {%- if item.price_varies %}from {% endif -%}
+                                  {%- if item.price_varies %}{{ 'verdel.nav.from' | t }} {% endif -%}
                                   {{- item.price | money_without_trailing_zeros -}}
                                 </span>
                                 {%- if rating != blank -%}
                                   <span class="verdel-shop__meta">
                                     <span aria-hidden="true">★</span>
                                     {{ rating.rating }}
-                                    <span class="visually-hidden">out of {{ rating.scale_max | round }},</span>
-                                    ({{ item.metafields.reviews.rating_count.value }}<span class="visually-hidden"> reviews</span>)
+                                    <span class="visually-hidden">{{ 'verdel.nav.out_of' | t: max: rating_max }}</span>
+                                    ({{ item.metafields.reviews.rating_count.value }}<span class="visually-hidden"> {{ 'verdel.nav.reviews' | t }}</span>)
                                   </span>
                                 {%- endif -%}
                               </a>

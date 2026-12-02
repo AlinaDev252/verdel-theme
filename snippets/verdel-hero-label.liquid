@@ -39,12 +39,12 @@
         <span>{{ variant.price | money_without_trailing_zeros }}</span>
         {%- if servings > 0 -%}
           {%- unless customer.b2b? -%}
-            {%- assign per_serving = variant.price | times: 1.0 | divided_by: servings | round -%}
-            <span class="verdel-hero-label__serving">{{ per_serving | money }} a serving</span>
+            {%- assign per_serving = variant.price | times: 1.0 | divided_by: servings | round | money -%}
+            <span class="verdel-hero-label__serving">{{ 'verdel.product.per_serving' | t: price: per_serving }}</span>
           {%- endunless -%}
         {%- endif -%}
       </p>
-      <a class="button button--primary" href="{{ product.url }}">Shop {{ name | escape }}</a>
+      <a class="button button--primary" href="{{ product.url }}">{{ 'verdel.product.shop_name' | t: name: name }}</a>
     </div>
   {%- endif -%}
 </div>

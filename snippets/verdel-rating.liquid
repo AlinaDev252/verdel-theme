@@ -16,6 +16,7 @@
       assign rating_decimal = 1
     endif
     assign count = product.metafields.reviews.rating_count.value
+    assign rating_max = rating.scale_max | round
   -%}
   {%- liquid
     assign rating_tag = 'span'
@@ -29,6 +30,6 @@
       class="rating-star"
       style="--rating: {{ rating.rating | floor }}; --rating-max: {{ rating.scale_max }}; --rating-decimal: {{ rating_decimal }};"
     ></span>
-    <span>{{ rating.rating }} out of {{ rating.scale_max | round }}, {{ count }} {{ count | pluralize: 'review', 'reviews' }}</span>
+    <span>{{ 'verdel.product.rating' | t: rating: rating.rating, max: rating_max, count: count }}</span>
   </{{ rating_tag }}>
 {%- endif -%}

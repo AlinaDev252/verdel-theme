@@ -9,7 +9,7 @@
         {%- form 'customer', id: 'VerdelFooterSignup', class: 'verdel-signup__form' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
           {%- if form.posted_successfully? -%}
-            <p class="verdel-signup__status" role="status" tabindex="-1" autofocus>You're on the list.</p>
+            <p class="verdel-signup__status" role="status" tabindex="-1" autofocus>{{ 'verdel.footer.on_list' | t }}</p>
           {%- else -%}
             <div class="verdel-signup__row">
               <div class="verdel-signup__field">
@@ -66,10 +66,12 @@
       <nav aria-label="{{ section.settings.quick_links_label | escape }}">
         <h2 class="verdel-label">{{ section.settings.quick_links_label | escape }}</h2>
         <ul class="verdel-index" role="list">
-          <li><a href="/pages/subscription"><span class="verdel-index__name">Subscription</span></a></li>
-          <li><a href="{{ routes.root_url }}#faq"><span class="verdel-index__name">FAQ</span></a></li>
+          {%- if pages['subscription'].url != blank -%}
+            <li><a href="{{ pages['subscription'].url }}"><span class="verdel-index__name">{{ 'verdel.footer.subscription' | t }}</span></a></li>
+          {%- endif -%}
+          <li><a href="{{ routes.root_url }}#faq"><span class="verdel-index__name">{{ 'verdel.footer.faq' | t }}</span></a></li>
           {%- if pages['contact'].url != blank -%}
-            <li><a href="{{ pages['contact'].url }}"><span class="verdel-index__name">Contact</span></a></li>
+            <li><a href="{{ pages['contact'].url }}"><span class="verdel-index__name">{{ 'verdel.footer.contact' | t }}</span></a></li>
           {%- endif -%}
         </ul>
       </nav>
@@ -83,16 +85,16 @@
 
       <ul class="verdel-footer__policies" role="list">
         {%- if shop.terms_of_service -%}
-          <li><a href="{{ shop.terms_of_service.url }}">Terms of use</a></li>
+          <li><a href="{{ shop.terms_of_service.url }}">{{ 'verdel.footer.terms' | t }}</a></li>
         {%- endif -%}
         {%- if shop.shipping_policy -%}
-          <li><a href="{{ shop.shipping_policy.url }}">Shipping policy</a></li>
+          <li><a href="{{ shop.shipping_policy.url }}">{{ 'verdel.footer.shipping' | t }}</a></li>
         {%- endif -%}
         {%- if shop.refund_policy -%}
-          <li><a href="{{ shop.refund_policy.url }}">Refund policy</a></li>
+          <li><a href="{{ shop.refund_policy.url }}">{{ 'verdel.footer.refund' | t }}</a></li>
         {%- endif -%}
         {%- if shop.privacy_policy -%}
-          <li><a href="{{ shop.privacy_policy.url }}">Privacy policy</a></li>
+          <li><a href="{{ shop.privacy_policy.url }}">{{ 'verdel.footer.privacy' | t }}</a></li>
         {%- endif -%}
       </ul>
 

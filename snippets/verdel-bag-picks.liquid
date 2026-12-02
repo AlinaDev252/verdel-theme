@@ -37,13 +37,13 @@
 {%- if shown > 0 -%}
   <section class="verdel-bag-picks" aria-labelledby="VerdelBagPicks">
     <div class="verdel-bag-picks__head">
-      <h3 class="h3" id="VerdelBagPicks">Goes well with this</h3>
+      <h3 class="h3" id="VerdelBagPicks">{{ 'verdel.bag.picks_heading' | t }}</h3>
       {%- if shown > 1 -%}
         <div class="verdel-bag-picks__arrows">
-          <button type="button" data-verdel-scroll="-1" aria-label="Previous suggestion">
+          <button type="button" data-verdel-scroll="-1" aria-label="{{ 'verdel.bag.previous' | t }}">
             {{- 'icon-arrow.svg' | inline_asset_content -}}
           </button>
-          <button type="button" data-verdel-scroll="1" aria-label="Next suggestion">
+          <button type="button" data-verdel-scroll="1" aria-label="{{ 'verdel.bag.next' | t }}">
             {{- 'icon-arrow.svg' | inline_asset_content -}}
           </button>
         </div>

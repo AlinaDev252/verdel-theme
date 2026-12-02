@@ -21,14 +21,14 @@
             <a class="verdel-sub-card__title" href="{{ product.url }}">{{ product.title | escape }}</a>
             <p class="verdel-sub-card__price">
               <span>{{ allocation.price | money }}</span>
-              <s><span class="visually-hidden">Regular price</span>{{ variant.price | money }}</s>
+              <s><span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>{{ variant.price | money }}</s>
             </p>
             <a
               class="button button--secondary"
               href="{{ product.url }}?variant={{ variant.id }}&selling_plan={{ allocation.selling_plan.id }}"
-              aria-label="Subscribe to {{ product.title | escape }}"
+              aria-label="{{ 'verdel.subscription.subscribe_to' | t: title: product.title }}"
             >
-              Subscribe
+              {{ 'verdel.subscription.subscribe' | t }}
             </a>
           </li>
         {%- endif -%}
