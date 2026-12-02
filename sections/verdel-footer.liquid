@@ -96,6 +96,9 @@
         {%- if shop.privacy_policy -%}
           <li><a href="{{ shop.privacy_policy.url }}">{{ 'verdel.footer.privacy' | t }}</a></li>
         {%- endif -%}
+        {%- if pages['aviso-legal'].url != blank -%}
+          <li><a href="{{ pages['aviso-legal'].url }}">{{ 'verdel.footer.legal_notice' | t }}</a></li>
+        {%- endif -%}
       </ul>
 
       {%- if shop.enabled_payment_types.size > 0 -%}

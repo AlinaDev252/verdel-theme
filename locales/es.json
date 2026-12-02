@@ -633,7 +633,8 @@
       "terms": "Condiciones de uso",
       "shipping": "Política de envíos",
       "refund": "Política de devoluciones",
-      "privacy": "Política de privacidad"
+      "privacy": "Política de privacidad",
+      "legal_notice": "Aviso legal"
     },
     "cart": {
       "title": "Tu carrito",

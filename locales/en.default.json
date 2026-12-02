@@ -621,7 +621,8 @@
       "terms": "Terms of use",
       "shipping": "Shipping policy",
       "refund": "Refund policy",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "legal_notice": "Legal notice"
     },
     "cart": {
       "title": "Your bag",
