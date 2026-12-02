@@ -6,7 +6,7 @@
   --verdel-alpha-line: 0.12;
   --verdel-alpha-line-strong: 0.16;
   --verdel-alpha-control: 0.2;
-  --verdel-alpha-focus: 0.5;
+  --verdel-alpha-focus: 1;
   --verdel-alpha-tint: 0.06;
   --verdel-alpha-tint-subtle: 0.04;
   --verdel-alpha-tint-hover: 0.07;
@@ -19,6 +19,19 @@
 
 body {
   font-synthesis: none;
+}
+
+*:focus-visible,
+.focused,
+.focus-inset:focus-visible,
+.focused.focus-inset {
+  outline-color: rgb(var(--color-foreground));
+}
+
+/* Dawn's 75% body text drops under 4.5:1 on the sage and terracotta schemes */
+.color-scheme-3,
+.color-scheme-5 {
+  color: rgb(var(--color-foreground));
 }
 
 h1, h2, h3,

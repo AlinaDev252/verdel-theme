@@ -59,6 +59,10 @@ verdel-sticky-buy .button {
   body:has(verdel-sticky-buy) {
     padding-block-end: calc(6.6rem + env(safe-area-inset-bottom));
   }
+
+  html:has(verdel-sticky-buy.is-visible) {
+    scroll-padding-block-end: calc(7.6rem + env(safe-area-inset-bottom));
+  }
 }
 
 @media screen and (min-width: 750px) {
